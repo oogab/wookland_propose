@@ -1,0 +1,79 @@
+body {
+  margin: 0;
+  font-family: 'Pretendard', Arial, sans-serif;
+  background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  width: 360px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+  margin-bottom: 10px;
+  color: #ff7675;
+}
+
+p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.question {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  margin-bottom: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #ff7675;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: none;
+  background: #ff7675;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #ff5e57;
+}
+
+.hint {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #888;
+}
+
+.success {
+  font-size: 22px;
+  color: #2ecc71;
+}
+
+/* 초기 화면 설정 */
+#screen2 {
+  display: none;
+}

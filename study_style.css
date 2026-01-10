@@ -1,0 +1,108 @@
+/* General Styling */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    font-size: 18px; /* Base font size increased */
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+/* Header */
+.header h1 {
+    font-size: 3.5em; /* Increased */
+    font-weight: 700;
+    color: #2c3e50;
+}
+.header p {
+    font-size: 1.4em; /* Increased */
+    color: #555;
+}
+
+/* Clue Gallery */
+.clue-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 15px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.image-wrapper {
+    border: 1px solid #ddd;
+    padding: 10px;
+    padding-bottom: 5px;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    text-align: center;
+}
+.image-wrapper img {
+    display: block;
+    max-width: 350px;
+    height: auto;
+}
+.image-label {
+    color: #555;
+    margin-top: 10px;
+    font-size: 1em; /* Increased */
+}
+
+
+/* Puzzle & Input Area */
+.puzzle-area {
+    padding: 0 20px;
+}
+.hint-box { 
+    text-align: left; 
+    background: #fff; 
+    padding: 25px; 
+    border-radius: 5px; 
+    margin: 20px 0;
+    border: 1px solid #ddd;
+}
+.hint-box p { 
+    margin: 12px 0; 
+    color: #c0392b; 
+    line-height: 1.7;
+    font-size: 1.25em; /* Increased */
+    font-weight: 500;
+}
+
+.input-area { margin-top: 40px; }
+#lock-container { display: flex; justify-content: center; gap: 10px; }
+.tumbler {
+    width: 70px;
+    height: 90px;
+    background-color: #ecf0f1;
+    border: 1px solid #bdc3c7;
+    border-bottom: 3px solid #95a5a6;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3.5em;
+    font-weight: bold;
+    color: #2c3e50;
+    cursor: pointer;
+    user-select: none;
+}
+.tumbler.spinning { animation: spin-up 0.2s ease-out; }
+@keyframes spin-up {
+    0% { transform: translateY(15px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+#submit-button { margin-top: 25px; padding: 15px 40px; font-size: 1.4em; background-color: #27ae60; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+#result-message { margin-top: 20px; font-size: 1.4em; font-weight: bold; height: 30px; }

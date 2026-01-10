@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Final Puzzle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="study_style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="header">
+            <h1>The Letter Puzzle</h1>
+            <p>The final answer is hidden within the letters.</p>
+        </section>
+
+        <section class="clue-gallery">
+            <div class="image-wrapper">
+                <img src="./image/letter/250416_hyuna_1_상욱생일.JPG" alt="Birthday Letter 1">
+            </div>
+            <div class="image-wrapper">
+                <img src="./image/letter/250416_hyuna_2_상욱생일.JPG" alt="Birthday Letter 2">
+            </div>
+            <div class="image-wrapper">
+                <img src="./image/letter/250416_hyuna_3_상욱생일.JPG" alt="Birthday Letter 3">
+            </div>
+        </section>
+
+        <section class="puzzle-area">
+            <div class="hint-box">
+                <p>1. 편지가 쓰인 '년도'(`2025`)에서, '비어있음'을 의미하는 숫자는 무엇인가?</p>
+                <p>2. 편지가 쓰인 '년도'(`2025`)의 네 자릿수를 모두 더하면?</p>
+                <p>3. 편지 본문에 '하나뿐인 특별한 사이'를 의미하며 등장하는 숫자 '둘'이 포함된 관용어구는 무엇인가?</p>
+                <p>4. 날짜의 '일'과 '월'의 차이(16-4)에서, 언급된 '나이'(30살)의 첫 자릿수(3)를 빼면?</p>
+            </div>
+        </section>
+
+        <section class="input-area">
+            <div id="lock-container">
+                <div class="tumbler" data-digit-index="0">0</div>
+                <div class="tumbler" data-digit-index="1">0</div>
+                <div class="tumbler" data-digit-index="2">0</div>
+                <div class="tumbler" data-digit-index="3">0</div>
+            </div>
+            <button id="submit-button">FINISH</button>
+        </section>
+
+        <p id="result-message"></p>
+    </main>
+
+    <script src="study_script.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOOKLAND - 옷방</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="closet_style.css">
+</head>
+<body>
+    <!-- 힌트 버튼 -->
+    <button id="hint-btn">?</button>
+
+    <!-- 힌트 모달 -->
+    <div id="hint-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>힌트 & 정답</h2>
+            <div class="modal-section">
+                <h3>힌트</h3>
+                <p>브랜드 목록을 잘 살펴보세요:</p>
+                <p>- ADER, Lee, IAB Studio, COMME des GARCONS, Human Made</p>
+                <p>- 조화(자음=모음): 0, 불협화음: 1</p>
+                <p>- 이단아(3단어 이상): 마지막 단어 글자 수</p>
+            </div>
+            <div class="modal-section">
+                <h3>정답</h3>
+                <button id="show-answer-btn">정답 보기</button>
+                <p class="answer" id="answer-text" style="display: none">0117</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <section class="header">
+            <h1>옷방</h1>
+            <p class="subtitle">WOOK's Secret Closet</p>
+        </section>
+
+        <section class="puzzle-section">
+            <!-- 단서 영역 -->
+            <div class="clue-area">
+                <div class="clue-card">
+                    <h3>The Wardrobe</h3>
+                    <div class="brand-list">
+                        <span class="brand-tag">ADER</span>
+                        <span class="brand-tag">Lee</span>
+                        <span class="brand-tag">IAB Studio</span>
+                        <span class="brand-tag">COMME des GARCONS</span>
+                        <span class="brand-tag disabled">Human Made</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 문제 영역 -->
+            <div class="lock-area">
+                <div class="riddle-box">
+                    <p class="riddle">1. 이름에 3개 이상의 단어가 포함된 '이단아'는 그 자체로 특별한 값을 가진다: <strong>마지막 단어의 글자 수</strong></p>
+                    <p class="riddle">2. 나머지는 '조화'와 '불협화음'으로 나뉜다.</p>
+                    <p class="riddle sub">- 첫 단어의 자음과 모음 개수가 같아 '조화'를 이루면: <strong>0</strong></p>
+                    <p class="riddle sub">- 첫 단어의 자음과 모음 개수가 달라 '불협화음'을 내면: <strong>1</strong></p>
+                    <p class="riddle final-hint">"코드는 '조화'에서 시작해 '이단아'로 끝난다."</p>
+                </div>
+
+                <div id="lock-container">
+                    <div class="tumbler-wrapper">
+                        <div class="tumbler" data-digit-index="0">0</div>
+                    </div>
+                    <div class="tumbler-wrapper">
+                        <div class="tumbler" data-digit-index="1">0</div>
+                    </div>
+                    <div class="tumbler-wrapper">
+                        <div class="tumbler" data-digit-index="2">0</div>
+                    </div>
+                    <div class="tumbler-wrapper">
+                        <div class="tumbler" data-digit-index="3">0</div>
+                    </div>
+                </div>
+                <button id="submit-button">확인</button>
+                <p id="result-message"></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="closet_script.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+/* WOOKLAND - Lobby Page Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap');
+
+:root {
+  /* Color Theme from palette */
+  --cream: #faf8f5;
+  --vanilla: #fdeee0;
+  --milkshake: #f5a89a;
+  --strawberry: #e8806a;
+  --pistachio: #9da86b;
+  --mocha: #a89080;
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Lato', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--mocha);
+  margin: 0;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5em, 8vw, 4em);
+  color: var(--strawberry);
+  margin: 0 0 10px 0;
+  letter-spacing: 0.1em;
+}
+
+.subtitle {
+  font-size: 1.3em;
+  color: var(--mocha);
+  margin: 0 0 20px 0;
+}
+
+.progress-info {
+  background-color: var(--vanilla);
+  padding: 10px 25px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+#progress-text {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--pistachio);
+}
+
+/* Rooms Pentagon Layout */
+.rooms-grid {
+  position: relative;
+  width: min(500px, 80vw);
+  height: min(500px, 80vw);
+}
+
+/* Room Card */
+.room-card {
+  position: absolute;
+  background: white;
+  border-radius: 20px;
+  padding: 25px 20px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(168, 144, 128, 0.15);
+  transition: all 0.3s ease;
+  border: 3px solid transparent;
+  width: clamp(100px, 22vw, 130px);
+}
+
+/* 오각형 배치 - 각 카드 위치 */
+.room-card:nth-child(1) {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.room-card:nth-child(2) {
+  top: 27%;
+  right: 0;
+  transform: translateX(0);
+}
+
+.room-card:nth-child(3) {
+  bottom: 5%;
+  right: 10%;
+}
+
+.room-card:nth-child(4) {
+  bottom: 5%;
+  left: 10%;
+}
+
+.room-card:nth-child(5) {
+  top: 27%;
+  left: 0;
+}
+
+.room-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 30px rgba(168, 144, 128, 0.25);
+  border-color: var(--milkshake);
+}
+
+.room-card:nth-child(1):hover {
+  transform: translateX(-50%) scale(1.05);
+}
+
+.room-card:active {
+  transform: scale(1.02);
+}
+
+.room-card:nth-child(1):active {
+  transform: translateX(-50%) scale(1.02);
+}
+
+.room-icon {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.room-name {
+  font-size: 1.1em;
+  font-weight: bold;
+  color: var(--mocha);
+}
+
+/* 완료 상태 */
+.room-card.completed {
+  background: linear-gradient(135deg, var(--vanilla) 0%, var(--cream) 100%);
+  border-color: var(--pistachio);
+}
+
+.room-card.completed .room-status::after {
+  content: '완료';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: var(--pistachio);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.75em;
+  font-weight: bold;
+}
+
+.room-card.completed:hover {
+  border-color: var(--pistachio);
+}
+
+/* 모바일 대응 */
+@media (max-width: 500px) {
+  .rooms-grid {
+    width: 90vw;
+    height: 90vw;
+  }
+
+  .room-card {
+    padding: 15px 10px;
+    width: clamp(80px, 25vw, 100px);
+  }
+
+  .room-icon {
+    font-size: 2em;
+  }
+
+  .room-name {
+    font-size: 0.9em;
+  }
+}

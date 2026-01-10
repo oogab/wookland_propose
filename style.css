@@ -1,79 +1,190 @@
+/* WOOKLAND - Title Page Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Pacifico&display=swap');
+
+:root {
+    /* Color Theme from palette */
+    --cream: #FAF8F5;
+    --vanilla: #FDEEE0;
+    --milkshake: #F5A89A;
+    --strawberry: #E8806A;
+    --pistachio: #9DA86B;
+    --mocha: #A89080;
+
+    --font-title: 'Pacifico', cursive;
+    --font-body: 'Quicksand', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 body {
-  margin: 0;
-  font-family: 'Pretendard', Arial, sans-serif;
-  background: linear-gradient(135deg, #ffeaa7, #fab1a0);
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, var(--cream) 0%, var(--vanilla) 50%, var(--milkshake) 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    min-height: 100vh;
+    overflow: hidden;
+    cursor: pointer;
 }
 
-.container {
-  background: #ffffff;
-  padding: 40px;
-  border-radius: 20px;
-  width: 360px;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
-h1 {
-  margin-bottom: 10px;
-  color: #ff7675;
+.title-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
 }
 
-p {
-  color: #555;
-  margin-bottom: 20px;
+.title-wrapper {
+    text-align: center;
+    animation: floatIn 1.5s ease-out;
 }
 
-.question {
-  font-weight: bold;
-  font-size: 18px;
+@keyframes floatIn {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-input {
-  width: 100%;
-  padding: 12px;
-  font-size: 16px;
-  border-radius: 10px;
-  border: 2px solid #ddd;
-  margin-bottom: 15px;
-  outline: none;
+.main-title {
+    font-family: var(--font-title);
+    font-size: clamp(3.5em, 15vw, 8em);
+    color: var(--strawberry);
+    text-shadow:
+        3px 3px 0 var(--vanilla),
+        6px 6px 0 rgba(168, 144, 128, 0.3);
+    letter-spacing: 0.05em;
+    animation: titlePulse 3s ease-in-out infinite;
+    margin-bottom: 15px;
 }
 
-input:focus {
-  border-color: #ff7675;
+@keyframes titlePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
 }
 
-button {
-  width: 100%;
-  padding: 12px;
-  font-size: 16px;
-  border-radius: 12px;
-  border: none;
-  background: #ff7675;
-  color: white;
-  cursor: pointer;
-  transition: 0.2s;
+.tagline {
+    font-family: var(--font-body);
+    font-size: clamp(1em, 3vw, 1.5em);
+    font-weight: 500;
+    color: var(--mocha);
+    opacity: 0;
+    animation: fadeIn 1s ease-out 0.8s forwards;
 }
 
-button:hover {
-  background: #ff5e57;
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
 }
 
-.hint {
-  margin-top: 15px;
-  font-size: 14px;
-  color: #888;
+.start-hint {
+    position: absolute;
+    bottom: 50px;
+    font-family: var(--font-body);
+    font-size: clamp(0.9em, 2.5vw, 1.1em);
+    font-weight: 500;
+    color: var(--mocha);
+    opacity: 0;
+    animation: blink 2s ease-in-out 1.5s infinite;
 }
 
-.success {
-  font-size: 22px;
-  color: #2ecc71;
+@keyframes blink {
+    0%, 100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 1;
+    }
 }
 
-/* 초기 화면 설정 */
-#screen2 {
-  display: none;
+/* Decorative elements */
+.title-container::before,
+.title-container::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 6s ease-in-out infinite;
+}
+
+.title-container::before {
+    width: 100px;
+    height: 100px;
+    background: var(--milkshake);
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.title-container::after {
+    width: 150px;
+    height: 150px;
+    background: var(--pistachio);
+    bottom: 15%;
+    right: 10%;
+    animation-delay: 3s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+/* Additional floating decorations via pseudo elements on title-wrapper */
+.title-wrapper::before,
+.title-wrapper::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.25;
+}
+
+.title-wrapper::before {
+    width: 60px;
+    height: 60px;
+    background: var(--strawberry);
+    top: 20%;
+    right: 15%;
+    animation: float 5s ease-in-out 1s infinite;
+}
+
+.title-wrapper::after {
+    width: 80px;
+    height: 80px;
+    background: var(--vanilla);
+    bottom: 25%;
+    left: 8%;
+    animation: float 7s ease-in-out 2s infinite;
+}
+
+/* Touch/click feedback */
+body:active .main-title {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
 }

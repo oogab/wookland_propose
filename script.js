@@ -1,15 +1,25 @@
-document.getElementById('submitBtn').addEventListener('click', checkAnswer);
+/* WOOKLAND - Title Page Script */
 
-function checkAnswer() {
-  const input = document.getElementById('answer').value.trim();
+document.addEventListener('DOMContentLoaded', () => {
+    let isNavigating = false;
 
-  // 정답
-  const correctAnswer = '해';
+    const navigateToEntry = () => {
+        if (isNavigating) return;
+        isNavigating = true;
 
-  if (input === correctAnswer) {
-    document.getElementById('screen1').style.display = 'none';
-    document.getElementById('screen2').style.display = 'block';
-  } else {
-    alert('❌ 틀렸어요! 다시 생각해보세요 😊');
-  }
-}
+        // Add fade out effect
+        document.body.style.transition = 'opacity 0.5s ease';
+        document.body.style.opacity = '0';
+
+        setTimeout(() => {
+            window.location.href = 'entry.html';
+        }, 500);
+    };
+
+    // Navigate on any click or touch
+    document.body.addEventListener('click', navigateToEntry);
+    document.body.addEventListener('touchstart', navigateToEntry);
+
+    // Navigate on any key press
+    document.addEventListener('keydown', navigateToEntry);
+});

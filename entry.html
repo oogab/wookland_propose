@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WOOKLAND - Entry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="entry_style.css" />
+  </head>
+  <body>
+    <!-- 힌트 버튼 -->
+    <button id="hint-btn">?</button>
+
+    <!-- 힌트 모달 -->
+    <div id="hint-modal" class="modal">
+      <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <h2>힌트 & 정답</h2>
+        <div class="modal-section">
+          <h3>힌트</h3>
+          <p>1. "세상의 이름" = WOOKLAND (8글자)</p>
+          <p>2. "해의 무게" = 2+0+2+5 = 9</p>
+          <p>&nbsp;&nbsp;&nbsp;"날과 달의 거리" = 13-12</p>
+        </div>
+        <div class="modal-section">
+          <h3>정답</h3>
+          <button id="show-answer-btn">정답 보기</button>
+          <p class="answer" id="answer-text" style="display: none">0808</p>
+        </div>
+      </div>
+    </div>
+
+    <main class="container">
+      <section class="header">
+        <h1>WOOKLAND</h1>
+        <p class="welcome-text">우크랜드에 오신 것을 환영합니다!</p>
+        <p class="welcome-text">입장을 위해서는 이 정도 문제는 풀 수 있겠죠?</p>
+      </section>
+
+      <section class="puzzle-section">
+        <!-- 단서 영역 -->
+        <div class="clue-area">
+          <div class="polaroid-card">
+            <div class="polaroid-photo"></div>
+            <div class="polaroid-caption">
+              <div class="hint-boxes">
+                <span class="hint-box"></span>
+                <span class="hint-box"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 자물쇠 영역 -->
+        <div class="lock-area">
+          <div class="riddle-box">
+            <p class="riddle">1. 세상의 이름을 이루는 글자를 세어라</p>
+            <p class="riddle">2. 해의 무게에서, 날과 달의 거리를 빼라</p>
+          </div>
+          <div id="lock-container">
+            <div class="tumbler-wrapper">
+              <div class="tumbler" data-digit-index="0">0</div>
+            </div>
+            <div class="tumbler-wrapper">
+              <div class="tumbler" data-digit-index="1">0</div>
+            </div>
+            <div class="tumbler-wrapper">
+              <div class="tumbler" data-digit-index="2">0</div>
+            </div>
+            <div class="tumbler-wrapper">
+              <div class="tumbler" data-digit-index="3">0</div>
+            </div>
+          </div>
+          <button id="submit-button">Start</button>
+          <p id="result-message"></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="entry_script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,444 @@
+/* WOOKLAND - Entry Page Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap');
+
+:root {
+    /* Color Theme from palette */
+    --cream: #FAF8F5;
+    --vanilla: #FDEEE0;
+    --milkshake: #F5A89A;
+    --strawberry: #E8806A;
+    --pistachio: #9DA86B;
+    --mocha: #A89080;
+
+    /* Functional colors */
+    --bg-color: var(--cream);
+    --text-color: var(--mocha);
+    --accent-primary: var(--milkshake);
+    --accent-secondary: var(--pistachio);
+    --highlight-bg: var(--vanilla);
+    --action-color: var(--strawberry);
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    font-size: 16px;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2em, 6vw, 3em);
+    color: var(--strawberry);
+    margin: 0 0 10px 0;
+    letter-spacing: 0.1em;
+}
+
+.welcome-text {
+    font-size: 1.2em;
+    color: var(--mocha);
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+/* Info Box */
+.info-box {
+    background-color: var(--vanilla);
+    padding: 15px 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(168, 144, 128, 0.2);
+    display: inline-block;
+}
+
+.info-box h2 {
+    font-family: var(--font-heading);
+    color: var(--strawberry);
+    margin: 0 0 8px 0;
+    font-size: 1.1em;
+}
+
+.info-box p {
+    margin: 3px 0;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+.example-label {
+    display: inline-block;
+    background-color: var(--milkshake);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+    margin-top: 8px;
+    font-size: 0.85em;
+}
+
+/* Puzzle Section - 가로 배치 */
+.puzzle-section {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+/* 단서 영역 */
+.clue-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 폴라로이드 카드 */
+.polaroid-card {
+    background: white;
+    padding: 12px;
+    padding-bottom: 20px;
+    border-radius: 3px;
+    box-shadow: 0 8px 25px rgba(168, 144, 128, 0.4);
+    transform: rotate(-3deg);
+    transition: transform 0.3s ease;
+    width: clamp(180px, 35vw, 240px);
+}
+
+.polaroid-card:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+/* 사진 영역 */
+.polaroid-photo {
+    background: linear-gradient(135deg, var(--mocha) 0%, var(--strawberry) 50%, var(--milkshake) 100%);
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 2px;
+}
+
+/* 캡션 영역 (단서가 있는 부분) */
+.polaroid-caption {
+    padding-top: 12px;
+    position: relative;
+}
+
+/* 하이라이트 박스들 - 가로 배치 */
+.hint-boxes {
+    display: flex;
+    flex-direction: row;
+    gap: 45px;
+    justify-content: flex-start;
+}
+
+.hint-box {
+    display: block;
+    height: 12px;
+    border-radius: 3px;
+    background: linear-gradient(90deg,
+        rgba(245, 168, 154, 0.4) 0%,
+        rgba(245, 168, 154, 0.6) 50%,
+        rgba(245, 168, 154, 0.4) 100%);
+    border: 2px solid var(--strawberry);
+}
+
+.hint-box:first-child {
+    width: 70px; /* wookland */
+}
+
+.hint-box:last-child {
+    width: 80px; /* 2025.12.13 */
+}
+
+/* 단서 표시 */
+.hint-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    animation: bounce 1.5s ease-in-out infinite;
+}
+
+.hint-arrow {
+    font-size: 1.2em;
+    color: var(--strawberry);
+    line-height: 1;
+}
+
+.hint-text {
+    background-color: var(--strawberry);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(232, 128, 106, 0.4);
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+/* 자물쇠 영역 */
+.lock-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 수수께끼 박스 */
+.riddle-box {
+    background-color: var(--vanilla);
+    padding: 20px 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(168, 144, 128, 0.2);
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.riddle {
+    margin: 10px 0;
+    font-size: 1.3em;
+    color: var(--mocha);
+    line-height: 1.6;
+}
+
+/* 숫자 입력 컨테이너 */
+#lock-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+/* 숫자 다이얼 */
+.tumbler-wrapper {
+    perspective: 300px;
+}
+
+.tumbler {
+    width: clamp(55px, 14vw, 75px);
+    height: clamp(75px, 18vw, 100px);
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(2em, 7vw, 3em);
+    font-weight: 600;
+    color: var(--mocha);
+    cursor: pointer;
+    user-select: none;
+    border: 3px solid var(--vanilla);
+    box-shadow: 0 4px 12px rgba(168, 144, 128, 0.15);
+    transition: all 0.2s ease;
+}
+
+.tumbler:hover {
+    transform: translateY(-3px);
+    border-color: var(--milkshake);
+    box-shadow: 0 8px 20px rgba(168, 144, 128, 0.25);
+}
+
+.tumbler:active {
+    transform: translateY(0);
+}
+
+/* Submit Button */
+#submit-button {
+    background: linear-gradient(135deg, var(--strawberry) 0%, var(--milkshake) 100%);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(232, 128, 106, 0.4);
+    transition: all 0.2s ease;
+    font-family: var(--font-body);
+}
+
+#submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(232, 128, 106, 0.5);
+}
+
+#submit-button:active {
+    transform: translateY(0);
+}
+
+/* Result Message */
+#result-message {
+    font-size: 1.1em;
+    font-weight: bold;
+    height: 1.5em;
+    margin-top: 12px;
+}
+
+/* Animations */
+@keyframes tap {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.tumbler.spinning {
+    animation: tap 0.15s ease-out;
+}
+
+/* 모바일 대응 - 세로 배치 */
+@media (max-width: 600px) {
+    .puzzle-section {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    #lock-container {
+        margin-top: 35px;
+    }
+}
+
+/* 힌트 버튼 */
+#hint-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: var(--mocha);
+    color: white;
+    border: none;
+    font-size: 1.5em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(168, 144, 128, 0.4);
+    transition: all 0.2s ease;
+    z-index: 100;
+}
+
+#hint-btn:hover {
+    background-color: var(--strawberry);
+    transform: scale(1.1);
+}
+
+/* 모달 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--cream);
+    padding: 30px 40px;
+    border-radius: 20px;
+    max-width: 450px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.8em;
+    color: var(--mocha);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: var(--strawberry);
+}
+
+.modal-content h2 {
+    font-family: var(--font-heading);
+    color: var(--strawberry);
+    margin: 0 0 20px 0;
+    font-size: 1.5em;
+}
+
+.modal-section {
+    margin-bottom: 20px;
+}
+
+.modal-section h3 {
+    color: var(--pistachio);
+    margin: 0 0 10px 0;
+    font-size: 1.1em;
+}
+
+.modal-section p {
+    margin: 5px 0;
+    color: var(--mocha);
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+.modal-section .answer {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--strawberry);
+    text-align: center;
+    margin-top: 10px;
+}
+
+#show-answer-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: var(--mocha);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#show-answer-btn:hover {
+    background-color: var(--strawberry);
+}

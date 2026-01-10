@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOOKLAND - Lobby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="lobby_style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="header">
+            <h1>WOOKLAND</h1>
+            <p class="subtitle">탐험할 방을 선택하세요</p>
+            <div class="progress-info">
+                <span id="progress-text">0 / 5 완료</span>
+            </div>
+        </section>
+
+        <section class="rooms-grid">
+            <div class="room-card" data-room="closet">
+                <div class="room-icon">👗</div>
+                <div class="room-name">옷방</div>
+                <div class="room-status"></div>
+            </div>
+
+            <div class="room-card" data-room="kitchen">
+                <div class="room-icon">🍳</div>
+                <div class="room-name">부엌</div>
+                <div class="room-status"></div>
+            </div>
+
+            <div class="room-card" data-room="study">
+                <div class="room-icon">📚</div>
+                <div class="room-name">서재</div>
+                <div class="room-status"></div>
+            </div>
+
+            <div class="room-card" data-room="office">
+                <div class="room-icon">💼</div>
+                <div class="room-name">사무실</div>
+                <div class="room-status"></div>
+            </div>
+
+            <div class="room-card" data-room="studio">
+                <div class="room-icon">📷</div>
+                <div class="room-name">사진관</div>
+                <div class="room-status"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="lobby_script.js"></script>
+</body>
+</html>

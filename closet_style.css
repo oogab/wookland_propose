@@ -1,0 +1,389 @@
+/* WOOKLAND - Closet Page Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap');
+
+:root {
+  --cream: #faf8f5;
+  --vanilla: #fdeee0;
+  --milkshake: #f5a89a;
+  --strawberry: #e8806a;
+  --pistachio: #9da86b;
+  --mocha: #a89080;
+
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--mocha);
+  margin: 0;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2em, 6vw, 3em);
+  color: var(--strawberry);
+  margin: 0 0 5px 0;
+  letter-spacing: 0.1em;
+}
+
+.subtitle {
+  font-size: 1.1em;
+  color: var(--mocha);
+  margin: 0;
+  font-style: italic;
+}
+
+/* Puzzle Section */
+.puzzle-section {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 40px;
+  max-width: 1000px;
+}
+
+/* 단서 영역 */
+.clue-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.clue-card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(168, 144, 128, 0.2);
+  text-align: center;
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.clue-card h3 {
+  font-family: var(--font-heading);
+  color: var(--mocha);
+  margin: 0 0 25px 0;
+  font-size: 1.6em;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.brand-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.brand-tag {
+  background-color: var(--vanilla);
+  color: var(--mocha);
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 1.1em;
+  font-weight: 500;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.brand-tag:hover {
+  border-color: var(--milkshake);
+}
+
+.brand-tag.disabled {
+  background-color: #f0f0f0;
+  color: #aaa;
+  text-decoration: line-through;
+}
+
+/* 문제 영역 */
+.lock-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.riddle-box {
+  background-color: var(--vanilla);
+  padding: 20px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(168, 144, 128, 0.2);
+  text-align: left;
+  margin-bottom: 25px;
+  max-width: 500px;
+}
+
+.riddle {
+  margin: 10px 0;
+  font-size: 1.2em;
+  color: var(--mocha);
+  line-height: 1.6;
+}
+
+.riddle.sub {
+  margin-left: 15px;
+  font-size: 1.2em;
+}
+
+.riddle strong {
+  color: var(--strawberry);
+}
+
+.riddle.final-hint {
+  text-align: center;
+  font-weight: bold;
+  color: var(--pistachio);
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px dashed var(--milkshake);
+}
+
+/* 숫자 입력 */
+#lock-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.tumbler-wrapper {
+  perspective: 300px;
+}
+
+.tumbler {
+  width: clamp(55px, 14vw, 70px);
+  height: clamp(75px, 18vw, 95px);
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(2em, 7vw, 2.8em);
+  font-weight: 600;
+  color: var(--mocha);
+  cursor: pointer;
+  user-select: none;
+  border: 3px solid var(--vanilla);
+  box-shadow: 0 4px 12px rgba(168, 144, 128, 0.15);
+  transition: all 0.2s ease;
+}
+
+.tumbler:hover {
+  transform: translateY(-3px);
+  border-color: var(--milkshake);
+  box-shadow: 0 8px 20px rgba(168, 144, 128, 0.25);
+}
+
+.tumbler:active {
+  transform: translateY(0);
+}
+
+/* Submit Button */
+#submit-button {
+  background: linear-gradient(
+    135deg,
+    var(--strawberry) 0%,
+    var(--milkshake) 100%
+  );
+  color: white;
+  border: none;
+  padding: 12px 40px;
+  font-size: 1.1em;
+  font-weight: bold;
+  border-radius: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(232, 128, 106, 0.4);
+  transition: all 0.2s ease;
+}
+
+#submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(232, 128, 106, 0.5);
+}
+
+#result-message {
+  font-size: 1.1em;
+  font-weight: bold;
+  height: 1.5em;
+  margin-top: 15px;
+}
+
+/* Animations */
+@keyframes tap {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tumbler.spinning {
+  animation: tap 0.15s ease-out;
+}
+
+/* 힌트 버튼 */
+#hint-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background-color: var(--mocha);
+  color: white;
+  border: none;
+  font-size: 1.5em;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(168, 144, 128, 0.4);
+  transition: all 0.2s ease;
+  z-index: 100;
+}
+
+#hint-btn:hover {
+  background-color: var(--strawberry);
+  transform: scale(1.1);
+}
+
+/* 모달 */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background-color: var(--cream);
+  padding: 30px 40px;
+  border-radius: 20px;
+  max-width: 450px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.8em;
+  color: var(--mocha);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+  color: var(--strawberry);
+}
+
+.modal-content h2 {
+  font-family: var(--font-heading);
+  color: var(--strawberry);
+  margin: 0 0 20px 0;
+  font-size: 1.5em;
+}
+
+.modal-section {
+  margin-bottom: 20px;
+}
+
+.modal-section h3 {
+  color: var(--pistachio);
+  margin: 0 0 10px 0;
+  font-size: 1.1em;
+}
+
+.modal-section p {
+  margin: 5px 0;
+  color: var(--mocha);
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.modal-section .answer {
+  font-size: 2em;
+  font-weight: bold;
+  color: var(--strawberry);
+  text-align: center;
+  margin-top: 10px;
+}
+
+#show-answer-btn {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  background-color: var(--mocha);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#show-answer-btn:hover {
+  background-color: var(--strawberry);
+}
+
+/* 모바일 대응 */
+@media (max-width: 700px) {
+  .puzzle-section {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .clue-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .riddle-box {
+    max-width: 100%;
+  }
+}
